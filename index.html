@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Bloqueos Energéticos | Certificación en Péndulo Hebreo</title>
+<style>
+  :root{
+    --crema:#f7f2e9;
+    --crema-2:#efe6d5;
+    --salvia:#8a9a7e;
+    --salvia-oscuro:#5f7256;
+    --terracota:#c1704a;
+    --terracota-2:#a85c3a;
+    --texto:#4a4238;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(180deg, var(--crema) 0%, var(--crema-2) 100%);
+    color: var(--texto);
+    min-height:100vh;
+    padding:24px 16px 60px;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+  header{text-align:center;margin-bottom:28px;}
+  header .leaf{font-size:32px;display:block;margin-bottom:6px;opacity:.8;}
+  h1{
+    font-size:1.6rem;
+    color:var(--salvia-oscuro);
+    margin:0 0 8px;
+    font-weight:600;
+    letter-spacing:.3px;
+  }
+  header p{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color:var(--texto);
+    opacity:.75;
+    font-size:.95rem;
+    margin:0;
+    line-height:1.5;
+  }
+  .card{
+    background:#fffdf9;
+    border-radius:18px;
+    padding:24px 20px;
+    box-shadow:0 8px 24px rgba(138,113,74,0.10);
+    border:1px solid rgba(138,154,126,0.25);
+    margin-bottom:20px;
+  }
+  .prompt{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    text-align:center;
+    font-size:1.05rem;
+    color:var(--salvia-oscuro);
+    margin:0 0 18px;
+    font-weight:600;
+  }
+  .zonas{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:10px;
+  }
+  .zona-btn{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--crema);
+    border:1.5px solid rgba(138,154,126,0.4);
+    border-radius:12px;
+    padding:14px 10px;
+    font-size:.92rem;
+    color:var(--texto);
+    cursor:pointer;
+    text-align:center;
+    transition: all .2s ease;
+  }
+  .zona-btn:hover{
+    background: var(--salvia);
+    color:#fff;
+    border-color:var(--salvia);
+    transform: translateY(-2px);
+  }
+  .zona-btn.activa{
+    background: var(--terracota);
+    color:#fff;
+    border-color:var(--terracota);
+  }
+  #resultado{
+    display:none;
+    animation: fadeIn .5s ease;
+  }
+  #resultado.visible{display:block;}
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .resultado-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+    padding-bottom:14px;
+    border-bottom:1px dashed rgba(138,154,126,0.4);
+  }
+  .resultado-icono{
+    font-size:28px;
+    background: var(--crema);
+    width:52px;height:52px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .resultado-titulo h2{
+    margin:0 0 2px;
+    font-size:1.15rem;
+    color:var(--terracota-2);
+  }
+  .resultado-titulo span{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size:.8rem;
+    color:var(--salvia-oscuro);
+    text-transform:uppercase;
+    letter-spacing:.6px;
+  }
+  .bloque{margin-bottom:14px;}
+  .bloque-label{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    color:var(--salvia-oscuro);
+    font-weight:700;
+    margin-bottom:4px;
+    display:block;
+  }
+  .bloque-texto{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size:.95rem;
+    line-height:1.55;
+    margin:0;
+  }
+  .pregunta-sugerida{
+    background: var(--crema);
+    border-left:3px solid var(--terracota);
+    padding:12px 14px;
+    border-radius:8px;
+    font-style:italic;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size:.92rem;
+  }
+  .reiniciar{
+    display:block;
+    width:100%;
+    margin-top:18px;
+    background:transparent;
+    border:1.5px solid var(--salvia);
+    color:var(--salvia-oscuro);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding:11px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:.9rem;
+  }
+  .reiniciar:hover{background:var(--crema);}
+  footer{
+    text-align:center;
+    margin-top:24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size:.78rem;
+    color:var(--texto);
+    opacity:.55;
+    line-height:1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="leaf">🌿</span>
+    <h1>Calculadora de Bloqueos Energéticos</h1>
+    <p>Bono exclusivo de tu Certificación en Péndulo Hebreo.<br>Selecciona dónde sientes la molestia y descubre qué zona energética trabajar.</p>
+  </header>
+
+  <div class="card">
+    <p class="prompt">¿Dónde sientes la molestia física o emocional?</p>
+    <div class="zonas" id="zonas"></div>
+  </div>
+
+  <div class="card" id="resultado">
+    <div class="resultado-header">
+      <div class="resultado-icono" id="res-icono">✨</div>
+      <div class="resultado-titulo">
+        <span>Zona energética sugerida</span>
+        <h2 id="res-nombre"></h2>
+      </div>
+    </div>
+
+    <div class="bloque">
+      <span class="bloque-label">Qué suele reflejar</span>
+      <p class="bloque-texto" id="res-significado"></p>
+    </div>
+
+    <div class="bloque">
+      <span class="bloque-label">Cómo trabajarlo con tu péndulo</span>
+      <p class="bloque-texto" id="res-trabajo"></p>
+    </div>
+
+    <div class="bloque">
+      <span class="bloque-label">Pregunta sugerida para tu sesión</span>
+      <p class="pregunta-sugerida" id="res-pregunta"></p>
+    </div>
+
+    <button class="reiniciar" onclick="reiniciar()">Consultar otra zona</button>
+  </div>
+
+  <footer>
+    Esta herramienta es un apoyo para tu práctica energética con el péndulo hebreo<br>y no reemplaza una consulta médica o profesional de salud.
+  </footer>
+
+</div>
+
+<script>
+const zonas = [
+  {
+    id: "cabeza",
+    nombre: "Cabeza",
+    icono: "🧠",
+    significado: "Suele reflejar exceso de pensamientos, tensión mental o dificultad para soltar el control. Muchas veces se relaciona con insomnio o mente acelerada.",
+    trabajo: "Coloca el péndulo suavemente sobre la zona de la frente o coronilla, respira profundo y espera a que el movimiento se estabilice antes de comenzar la limpieza.",
+    pregunta: "¿Esta tensión está relacionada con algo que necesito soltar o dejar de controlar?"
+  },
+  {
+    id: "garganta",
+    nombre: "Garganta",
+    icono: "🗣️",
+    significado: "Se asocia con palabras no dichas, emociones contenidas o dificultad para expresarte con libertad.",
+    trabajo: "Ubica el péndulo frente a la garganta, a unos centímetros de distancia, y permite que revele si hay una expresión pendiente de liberar.",
+    pregunta: "¿Hay algo que necesito expresar y no me he permitido decir?"
+  },
+  {
+    id: "pecho",
+    nombre: "Pecho / Corazón",
+    icono: "💚",
+    significado: "Frecuentemente conectado con tristeza contenida, duelos no cerrados o sensación de opresión emocional.",
+    trabajo: "Trabaja con el péndulo centrado frente al pecho, con una intención suave de apertura y acompañamiento, sin forzar nada.",
+    pregunta: "¿Qué emoción estoy sosteniendo en esta zona sin darme cuenta?"
+  },
+  {
+    id: "abdomen",
+    nombre: "Abdomen / Plexo solar",
+    icono: "☀️",
+    significado: "Muy relacionado con ansiedad, nervios, inseguridad o miedo a no ser suficiente.",
+    trabajo: "Realiza el escaneo con el péndulo sobre el abdomen alto, observando si el movimiento cambia al mencionar situaciones específicas de tu día a día.",
+    pregunta: "¿Qué situación de mi vida actual me genera más inseguridad ahora mismo?"
+  },
+  {
+    id: "vientre",
+    nombre: "Vientre bajo",
+    icono: "🌙",
+    significado: "Suele vincularse con miedos profundos, temas de raíz familiar o vínculos afectivos antiguos.",
+    trabajo: "Trabaja con calma y respeto en esta zona, permitiendo que el péndulo indique si el origen del bloqueo es reciente o proviene de más atrás.",
+    pregunta: "¿Este bloqueo tiene su origen en una etapa anterior de mi vida?"
+  },
+  {
+    id: "espalda-alta",
+    nombre: "Espalda alta",
+    icono: "🎒",
+    significado: "Frecuentemente asociada con cargas emocionales, exceso de responsabilidad o peso de sostener a otros.",
+    trabajo: "Si trabajas sobre otra persona, ubica el péndulo detrás de los hombros; si es autoaplicación, hazlo con la imagen mental de esa zona.",
+    pregunta: "¿Qué carga estoy sosteniendo que ya no me corresponde llevar?"
+  },
+  {
+    id: "espalda-baja",
+    nombre: "Espalda baja",
+    icono: "🪨",
+    significado: "Relacionada con estabilidad, seguridad económica o sensación de soporte en la vida.",
+    trabajo: "Trabaja el escaneo preguntando primero por seguridad general antes de profundizar en un área específica.",
+    pregunta: "¿En qué área de mi vida siento que me falta soporte o estabilidad?"
+  },
+  {
+    id: "hombros",
+    nombre: "Hombros",
+    icono: "🏋️",
+    significado: "Suele indicar sobrecarga de responsabilidades o dificultad para pedir ayuda.",
+    trabajo: "Realiza el escaneo comparando hombro derecho e izquierdo; a veces el péndulo señala una diferencia clara entre ambos lados.",
+    pregunta: "¿Qué responsabilidad siento que cargo yo sola/o?"
+  },
+  {
+    id: "piernas",
+    nombre: "Piernas y pies",
+    icono: "🌱",
+    significado: "Conectado con el avance en la vida, el arraigo y la dirección que estás tomando.",
+    trabajo: "Trabaja con el péndulo desde los pies hacia arriba, observando si hay resistencia al movimiento en algún punto del trayecto.",
+    pregunta: "¿Hay algo que me impide avanzar con más firmeza en este momento?"
+  }
+];
+
+const contenedor = document.getElementById('zonas');
+zonas.forEach(z => {
+  const btn = document.createElement('button');
+  btn.className = 'zona-btn';
+  btn.textContent = z.nombre;
+  btn.onclick = () => mostrarResultado(z, btn);
+  contenedor.appendChild(btn);
+});
+
+function mostrarResultado(zona, btnClickeado){
+  document.querySelectorAll('.zona-btn').forEach(b => b.classList.remove('activa'));
+  btnClickeado.classList.add('activa');
+
+  document.getElementById('res-icono').textContent = zona.icono;
+  document.getElementById('res-nombre').textContent = zona.nombre;
+  document.getElementById('res-significado').textContent = zona.significado;
+  document.getElementById('res-trabajo').textContent = zona.trabajo;
+  document.getElementById('res-pregunta').textContent = zona.pregunta;
+
+  const resultado = document.getElementById('resultado');
+  resultado.classList.add('visible');
+  setTimeout(() => resultado.scrollIntoView({behavior:'smooth', block:'nearest'}), 100);
+}
+
+function reiniciar(){
+  document.getElementById('resultado').classList.remove('visible');
+  document.querySelectorAll('.zona-btn').forEach(b => b.classList.remove('activa'));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
